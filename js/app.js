@@ -1,0 +1,74 @@
+const ORDER_DATA = {
+  number: "853933",
+  paymentStatus: "unpaid",
+  processedCount: 9,
+  totalCount: 10,
+  currency: "RUB",
+  totalKopecks: 13178600,
+  payer: {
+    name: "ООО «Учебный покупатель»",
+    inn: "0000000000",
+    kpp: "000000000",
+    address: "Учебный адрес, дом 0",
+    email: "buyer@example.com"
+  },
+  invoice: {
+    number: "DEMO-853933",
+    filename: "invoice-demo.pdf"
+  },
+  items: [
+    { id: 1, clientName: "Труба НПВХ для наружной канализации SN4 Ду110, 3 м", supplierName: "Труба ПВХ Sinikon DN110×3,2 SN4, 3000 мм", supplierSku: "DEMO-001", quantity: 8, unit: "шт.", unitPriceKopecks: 203800, lineTotalKopecks: 1630400, shippingEta: "2-3 рабочих дня после оплаты", status: "matched" },
+    { id: 2, clientName: "Труба НПВХ SN4 Ду110, 2 м", supplierName: "Труба ПВХ для наружной канализации DN110 SN4, 2000 мм", supplierSku: "DEMO-002", quantity: 32, unit: "шт.", unitPriceKopecks: 90500, lineTotalKopecks: 2896000, shippingEta: "2-3 рабочих дня после оплаты", status: "matched" },
+    { id: 3, clientName: "Отвод DN110 45°", supplierName: "Отвод ПВХ для наружной канализации DN110, 45°", supplierSku: "DEMO-003", quantity: 12, unit: "шт.", unitPriceKopecks: 41000, lineTotalKopecks: 492000, shippingEta: "2-3 рабочих дня после оплаты", status: "matched" },
+    { id: 4, clientName: "Отвод DN110 87°", supplierName: "Отвод ПВХ для наружной канализации DN110, 87°", supplierSku: "DEMO-004", quantity: 10, unit: "шт.", unitPriceKopecks: 45500, lineTotalKopecks: 455000, shippingEta: "2-3 рабочих дня после оплаты", status: "matched" },
+    { id: 5, clientName: "Тройник DN110 45°", supplierName: "Тройник ПВХ для наружной канализации DN110, 45°", supplierSku: "DEMO-005", quantity: 6, unit: "шт.", unitPriceKopecks: 98000, lineTotalKopecks: 588000, shippingEta: "2-3 рабочих дня после оплаты", status: "matched" },
+    { id: 6, clientName: "Муфта DN110", supplierName: "Муфта ПВХ соединительная для наружной канализации DN110", supplierSku: "DEMO-006", quantity: 14, unit: "шт.", unitPriceKopecks: 26500, lineTotalKopecks: 371000, shippingEta: "2-3 рабочих дня после оплаты", status: "matched" },
+    { id: 7, clientName: "Заглушка DN110", supplierName: "Заглушка ПВХ для наружной канализации DN110", supplierSku: "DEMO-007", quantity: 8, unit: "шт.", unitPriceKopecks: 19000, lineTotalKopecks: 152000, shippingEta: "2-3 рабочих дня после оплаты", status: "matched" },
+    { id: 8, clientName: "Труба DN160, 3 м", supplierName: "Труба ПВХ для наружной канализации DN160 SN4, 3000 мм", supplierSku: "DEMO-008", quantity: 10, unit: "шт.", unitPriceKopecks: 487000, lineTotalKopecks: 4870000, shippingEta: "5-7 рабочих дня после оплаты", status: "matched" },
+    { id: 9, clientName: "Клапан обратный DN110", supplierName: "Клапан обратный канализационный DN110", supplierSku: "DEMO-009", quantity: 2, unit: "шт.", unitPriceKopecks: 862100, lineTotalKopecks: 1724200, shippingEta: "5-7 рабочих дня после оплаты", status: "matched" },
+    { id: 10, clientName: "Тройник DN160/110 45°", supplierName: null, supplierSku: null, quantity: 4, unit: "шт.", unitPriceKopecks: null, lineTotalKopecks: null, shippingEta: null, status: "pending" }
+  ],
+  processingNote: "Девять позиций подобраны, одна ожидает подбора."
+};
+
+function formatRubles(kopecks) {
+  if (kopecks == null) return "—";
+  const rub = (kopecks / 100).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return rub + " ₽";
+}
+
+function renderItems() {
+  const tbody = document.getElementById("itemsBody");
+  tbody.innerHTML = ORDER_DATA.items.map(item => {
+    const matched = item.status === "matched";
+    const supplierHtml = matched
+      ? `<span class="col-supplier">${escapeHtml(item.supplierName)} <span class="sku">(${escapeHtml(item.supplierSku)})</span></span>`
+      : `<span class="col-supplier empty">Предложение пока не подобрано</span>`;
+    const priceHtml = matched ? formatRubles(item.unitPriceKopecks) : "—";
+    const sumHtml = matched ? formatRubles(item.lineTotalKopecks) : "—";
+    const etaHtml = matched ? escapeHtml(item.shippingEta) : "—";
+    const badgeClass = matched ? "matched" : "pending";
+    const badgeText = matched ? "Подобрано" : "Ожидает подбора";
+    return `
+      <tr>
+        <td class="col-name">${escapeHtml(item.clientName)}</td>
+        <td>${supplierHtml}</td>
+        <td>${item.quantity}</td>
+        <td>${item.unit}</td>
+        <td class="col-price">${priceHtml}</td>
+        <td class="col-sum">${sumHtml}</td>
+        <td class="col-eta">${etaHtml}</td>
+        <td class="col-status"><span class="item-badge ${badgeClass}"><span class="dot"></span>${badgeText}</span></td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function escapeHtml(s) {
+  if (s == null) return "";
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderItems();
+});
