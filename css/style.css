@@ -1,8 +1,8 @@
 :root {
-  --ink: #0f172a;
-  --muted: #64748b;
-  --line: #e2e8f0;
-  --bg: #f1f5f9;
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bg: #f3f4f6;
   --surface: #ffffff;
   --brand: #2563eb;
   --brand-hover: #1d4ed8;
@@ -10,15 +10,13 @@
   --green: #15803d;
   --green-bg: #f0fdf4;
   --green-text: #166534;
-  --green-border: #bbf7d0;
+  --green-border: #86efac;
   --amber: #b45309;
   --amber-bg: #fffbeb;
   --amber-text: #92400e;
   --amber-border: #fde68a;
-  --radius: 16px;
-  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 6px -1px rgba(0,0,0,0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
-  --transition: 0.2s ease;
+  --radius: 10px;
+  --transition: 0.15s ease;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,31 +29,30 @@ body {
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
 }
-.shell { max-width: 980px; margin: 0 auto; padding: 32px 16px; }
+.shell { max-width: 960px; margin: 0 auto; padding: 32px 16px; }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
 
 /* Header */
-.site-header { background: var(--ink); color: #fff; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.06); position: sticky; top: 0; z-index: 100; }
-.header-inner { max-width: 980px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.brand { color: #fff; text-decoration: none; font-weight: 800; font-size: 21px; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
-.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), #60a5fa); display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 16px; line-height: 1; box-shadow: 0 4px 6px -1px rgba(37,99,235,0.25); }
+.site-header { background: var(--ink); color: #fff; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.header-inner { max-width: 960px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { color: #fff; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
+.brand-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--brand); display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 15px; line-height: 1; }
 .brand span { color: #93c5fd; }
-.btn-exit { color: #94a3b8; text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12); transition: all var(--transition); backdrop-filter: blur(4px); }
+.btn-exit { color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12); transition: all var(--transition); }
 .btn-exit:hover { color: #fff; background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
 
 /* Page */
-.page { padding-top: 0; }
+.page { padding-top: 24px; }
 
 /* Order card shell */
-.order-card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-lg); border: 1px solid var(--line); overflow: hidden; }
+.order-card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; }
 
 /* Order head */
-.order-head { padding: 32px 32px 0; background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border-bottom: 1px solid var(--line); }
-.order-head-inner { max-width: 100%; }
-.order-title { font-size: 26px; font-weight: 800; color: var(--ink); display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; letter-spacing: -0.5px; }
-.order-number { color: var(--brand); font-variant-numeric: tabular-nums; font-size: 24px; }
-.order-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.order-head { padding: 28px 32px 0; background: #fafafa; border-bottom: 1px solid var(--line); }
+.order-title { font-size: 24px; font-weight: 800; color: var(--ink); display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; letter-spacing: -0.5px; }
+.order-number { color: var(--brand); font-variant-numeric: tabular-nums; font-size: 22px; }
+.order-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 .badge { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 10px; border: 1px solid; letter-spacing: 0.2px; }
 .badge--payment { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
 .badge--status { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); }
@@ -63,24 +60,24 @@ body {
 
 /* Progress steps */
 .progress { padding: 24px 32px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
-.section-title { font-size: 12.5px; font-weight: 800; color: var(--ink); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 14px; }
+.section-title { font-size: 12.5px; font-weight: 800; color: var(--ink); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 14px; }
 .steps { display: flex; position: relative; list-style: none; gap: 0; align-items: center; }
-.steps::before { content: ""; position: absolute; top: 50%; left: 34px; right: 34px; height: 2px; background: var(--line); z-index: 0; }
+.steps::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 2px; background: var(--line); z-index: 0; transform: translateY(-50%); }
 .step { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; padding: 0; font-size: 13px; font-weight: 700; color: var(--muted); background: transparent; border: none; flex: 1; min-width: 0; }
 .step--done { color: var(--green-text); }
 .step--current { color: var(--brand); }
-.step-mark { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0; border: 2px solid var(--line); background: var(--surface); z-index: 2; box-shadow: var(--shadow); }
+.step-mark { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0; border: 2px solid var(--line); background: var(--surface); z-index: 2; }
 .step--done .step-mark { background: var(--green); color: #fff; border-color: var(--green); }
-.step--current .step-mark { background: var(--brand); color: #fff; border-color: var(--brand); box-shadow: 0 0 0 4px rgba(37,99,235,0.18); }
+.step--current .step-mark { background: var(--brand); color: #fff; border-color: var(--brand); }
 .step-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding-right: 14px; font-size: 12.5px; }
 .step--done .step-label { font-weight: 600; }
 .step--current .step-label { font-weight: 700; }
 
 /* Generic card */
-.card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin: 0; overflow: hidden; box-shadow: var(--shadow); }
+.card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin: 0; overflow: hidden; }
 .card + .card { margin-top: 16px; }
 .card-head { display: flex; align-items: center; gap: 12px; padding: 20px 32px 0; border-bottom: 1px solid var(--line); }
-.card-icon { width: 30px; height: 30px; border-radius: 9px; background: var(--brand-light); color: var(--brand); display: grid; place-items: center; font-size: 15px; flex-shrink: 0; box-shadow: 0 2px 4px rgba(37,99,235,0.1); }
+.card-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--brand-light); color: var(--brand); display: grid; place-items: center; font-size: 15px; flex-shrink: 0; }
 .card-title { font-size: 16px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
 .card-body { padding: 24px 32px 24px; }
 .card-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
@@ -110,8 +107,8 @@ body {
 .col-eta { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
 .col-status { text-align: center; }
 .item-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 8px; border: 1px solid; text-transform: uppercase; letter-spacing: 0.3px; }
-.item-badge.matched { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); box-shadow: 0 1px 2px rgba(22,163,74,0.1); }
-.item-badge.pending { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); box-shadow: 0 1px 2px rgba(180,83,9,0.1); }
+.item-badge.matched { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); }
+.item-badge.pending { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
 .item-badge.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
 
 /* Total */
@@ -123,9 +120,8 @@ body {
 /* Invoice */
 .card--invoice .card-body { padding: 32px; }
 .invoice { display: flex; flex-direction: column; gap: 20px; }
-.invoice-doc { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 28px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03); }
+.invoice-doc { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 24px; }
 .invoice-doc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
-.invoice-doc-badge { font-size: 10px; font-weight: 800; color: var(--amber-text); background: var(--amber-bg); border: 1px solid var(--amber-border); padding: 4px 10px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
 .invoice-doc-brand { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; }
 .invoice-doc-brand span { color: var(--brand); }
 .invoice-doc-number { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
@@ -140,8 +136,8 @@ body {
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 12px 24px; border-radius: 10px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: all var(--transition); }
-.btn--primary { background: linear-gradient(135deg, var(--brand), #3b82f6); color: #fff; box-shadow: 0 4px 6px -1px rgba(37,99,235,0.2); }
-.btn--primary:hover { transform: translateY(-1px); box-shadow: 0 6px 10px -3px rgba(37,99,235,0.3); filter: brightness(1.05); }
+.btn--primary { background: var(--brand); color: #fff; }
+.btn--primary:hover { background: var(--brand-hover); }
 .btn--primary:active { transform: translateY(0); }
 .btn--outline { background: transparent; color: var(--brand); border-color: var(--brand); }
 .btn--outline:hover { background: var(--brand-light); }
@@ -154,12 +150,12 @@ body {
 /* Responsive */
 @media (max-width: 640px) {
   .shell { padding: 16px 12px; }
-  .order-head { padding: 24px 20px 0; }
-  .order-title { font-size: 22px; }
-  .order-number { font-size: 20px; }
+  .order-head { padding: 20px 20px 0; }
+  .order-title { font-size: 20px; }
+  .order-number { font-size: 18px; }
   .progress { padding: 20px 20px 12px; }
   .step { font-size: 11.5px; gap: 8px; }
-  .step-mark { width: 30px; height: 30px; font-size: 12px; }
+  .step-mark { width: 26px; height: 26px; font-size: 12px; }
   .step-label { padding-right: 10px; font-size: 11px; }
   .card-head { padding: 18px 20px 0; }
   .card-title { font-size: 15px; }
@@ -173,8 +169,7 @@ body {
   .total-block { flex-direction: column; align-items: flex-start; gap: 8px; }
   .total-value { font-size: 28px; }
   .card--total .card-body { padding: 24px 20px 20px; }
-  .invoice-doc { padding: 22px; }
-  .invoice-doc-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .invoice-doc { padding: 20px; }
   .invoice-doc-body { flex-direction: column; align-items: flex-start; gap: 10px; }
   .invoice-doc-sum { font-size: 22px; }
   .card--invoice .card-body { padding: 24px 20px 20px; }
@@ -183,7 +178,7 @@ body {
 }
 
 @media (max-width: 480px) {
-  .order-title { font-size: 20px; }
+  .order-title { font-size: 18px; }
   .steps { flex-wrap: wrap; }
   .step { min-width: 33%; margin-bottom: 14px; }
   .step-label { text-align: center; padding: 0; font-size: 10.5px; }
