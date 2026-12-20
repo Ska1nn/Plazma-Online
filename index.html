@@ -11,27 +11,23 @@
 <header class="site-header">
 <div class="header-inner">
 <a class="brand" href="#"><span class="brand-mark">P</span><span>Plazma<span>.Online</span></span></a>
-<div class="header-right">
-<a class="btn-icon" title="Выйти">Выйти</a>
-</div>
+<a class="btn-exit" href="#">Выйти</a>
 </div>
 </header>
 
 <main class="page">
 <section class="order-card">
 <div class="order-head">
-<div class="order-head-inner">
 <h1 class="order-title">Заказ №<span class="order-number">853933</span></h1>
-<div class="status-row">
-<div class="badge badge--payment">Оплата не произведена</div>
-<div class="badge badge--status">Частично подобрано</div>
+<div class="order-badges">
+<span class="badge badge--payment">Оплата не произведена</span>
+<span class="badge badge--status">Частично подобрано</span>
 </div>
-<p class="order-meta"><time>Создан 20 декабря 2026</time> · Статус платежа: не оплачен</p>
-</div>
+<p class="order-meta"><time>20 декабря 2026</time> · Плательщик: ООО «Учебный покупатель»</p>
 </div>
 
 <div class="progress">
-<h2 class="visually-hidden">Этапы обработки заказа</h2>
+<h2 class="section-title">Этапы обработки заказа</h2>
 <ol class="steps">
 <li class="step step--done"><span class="step-mark">1</span><span class="step-label">Заявка получена</span></li>
 <li class="step step--done"><span class="step-mark">2</span><span class="step-label">В обработке</span></li>
@@ -42,84 +38,87 @@
 </ol>
 </div>
 
-<section class="section">
-<div class="section-head">
-<span class="section-icon">&#128101;</span>
-<h2>Реквизиты плательщика</h2>
+<section class="card">
+<div class="card-head">
+<span class="card-icon">&#128101;</span>
+<h2 class="card-title">Реквизиты плательщика</h2>
 </div>
 <dl class="payer-list">
 <dt>Наименование</dt><dd>ООО «Учебный покупатель»</dd>
 <dt>ИНН / КПП</dt><dd>0000000000 / 000000000</dd>
 <dt>Адрес</dt><dd>Учебный адрес, дом 0</dd>
-<dt>Email</dt><dd><a href="mailto:buyer@example.com" style="color:var(--brand); text-decoration:none; border-bottom:1px dashed var(--brand);">buyer@example.com</a></dd>
+<dt>Email</dt><dd><a href="mailto:buyer@example.com">buyer@example.com</a></dd>
 </dl>
-<p class="note">Реквизиты учебные. Документ не предназначен для реальной оплаты.</p>
+<p class="card-note">Реквизиты учебные. Документ не предназначен для реальной оплаты.</p>
 </section>
 
-<section class="section">
-<div class="section-head">
-<span class="section-icon">&#128204;</span>
-<h2>Товарные позиции</h2>
+<section class="card">
+<div class="card-head">
+<span class="card-icon">&#128204;</span>
+<h2 class="card-title">Товарные позиции</h2>
 </div>
-<p class="items-summary">Всего позиций: <strong>10</strong> · Подобрано: <strong>9</strong> · Ожидает подбора: <strong>1</strong></p>
-
-<!-- Desktop table -->
+<div class="items-summary">
+<span><strong>10</strong> позиций всего</span>
+<span><strong>9</strong> подобрано</span>
+<span><strong>1</strong> ожидает подбора</span>
+</div>
 <div class="table-wrap">
 <table class="items-table">
 <thead>
 <tr>
-<th>Позиция заявки</th><th>Предложенный товар</th><th>Кол-во</th><th>Ед.</th><th>Цена</th><th>Сумма</th><th>Срок отгрузки</th><th>Статус</th>
+<th>Позиция заявки</th><th>Предложенный товар</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th>Статус</th>
 </tr>
 </thead>
 <tbody id="itemsBody"></tbody>
 </table>
 </div>
-
-<!-- Mobile cards -->
-<div class="items-cards" id="itemsCards"></div>
-
-<p class="items-note">По одной позиции ещё не подобрана поставкой. Итоговая сумма может скорректироваться после подбора оставшегося товара.</p>
+<p class="card-note">Одна позиция ещё не подобрана поставкой. Итоговая сумма может скорректироваться.</p>
 </section>
 
-<section class="section total-section">
-<div class="total-row">
-<span class="total-label">Итог по подобраным позициям</span>
+<section class="card card--total">
+<div class="card-head">
+<span class="card-icon">&#128176;</span>
+<h2 class="card-title">Итоговая сумма</h2>
+</div>
+<div class="total-block">
+<span class="total-label">По подобраным позициям</span>
 <span class="total-value">131 786 ₽</span>
 </div>
-<p class="total-hint">Сумма сформирована по 9 оценённым позициям и может измениться.</p>
+<p class="card-note">Сумма сформирована по 9 оценённым позициям и может измениться после подбора оставшегося товара.</p>
 </section>
 
-<section class="section invoice-section">
-<div class="section-head">
-<span class="section-icon">&#128471;</span>
-<h2>Счёт</h2>
+<section class="card card--invoice">
+<div class="card-head">
+<span class="card-icon">&#128471;</span>
+<h2 class="card-title">Счёт</h2>
 </div>
-<div class="invoice-card">
-<div class="invoice-preview">
-<span class="invoice-icon">&#128471;</span>
-<div class="invoice-meta">
-<div class="invoice-number">Счёт <strong>DEMO-853933</strong></div>
-<div class="invoice-sum">131 786 ₽</div>
+<div class="invoice">
+<div class="invoice-doc">
+<div class="invoice-doc-head">
+<span class="invoice-doc-badge">УЧЕБНЫЙ</span>
+<div>
+<div class="invoice-doc-number">Счёт <strong>DEMO-853933</strong></div>
+<div class="invoice-doc-date">20 декабря 2026</div>
+</div>
+</div>
+<div class="invoice-doc-body">
+<div class="invoice-doc-sum">131 786 ₽</div>
+<div class="invoice-doc-note">Не предназначен для реальной оплаты</div>
 </div>
 </div>
 <a href="assets/invoice-demo.pdf" class="btn btn--primary" download>Скачать счёт (PDF)</a>
-<p class="invoice-note">Учебный счёт. Не для реальных платежей.</p>
 </div>
 </section>
 
 <div class="actions">
-<div class="action-group">
 <a href="#" class="btn btn--outline">Написать в поддержку</a>
-</div>
 </div>
 </section>
 </main>
 
 <footer class="site-footer">
-<div class="footer-inner">
 <p class="footer-copy">&copy; 2026 Plazma.Online — учебный прототип кабинета покупателя.</p>
 <p class="footer-note">Данные носят учебный характер. Реквизиты и счёт вымышленные.</p>
-</div>
 </footer>
 </div>
 <script src="js/app.js"></script>
