@@ -39,7 +39,6 @@ function formatRubles(kopecks) {
 
 function renderItems() {
   const tbody = document.getElementById("itemsBody");
-  const cards = document.getElementById("itemsCards");
   tbody.innerHTML = ORDER_DATA.items.map(item => {
     const matched = item.status === "matched";
     const supplierHtml = matched
@@ -61,34 +60,6 @@ function renderItems() {
         <td class="col-eta">${etaHtml}</td>
         <td class="col-status"><span class="item-badge ${badgeClass}"><span class="dot"></span>${badgeText}</span></td>
       </tr>
-    `;
-  }).join("");
-
-  cards.innerHTML = ORDER_DATA.items.map(item => {
-    const matched = item.status === "matched";
-    const badgeClass = matched ? "matched" : "pending";
-    const badgeText = matched ? "Подобрано" : "Ожидает подбора";
-    const supplierHtml = matched
-      ? `<div class="row"><span class="lbl">Товар поставщика</span><span class="val">${escapeHtml(item.supplierName)} <span class="sku">(${escapeHtml(item.supplierSku)})</span></span></div>`
-      : `<div class="row"><span class="lbl">Товар поставщика</span><span class="val empty">Предложение пока не подобрано</span></div>`;
-    const priceHtml = matched ? formatRubles(item.unitPriceKopecks) : "—";
-    const sumHtml = matched ? formatRubles(item.lineTotalKopecks) : "—";
-    const etaHtml = matched ? escapeHtml(item.shippingEta) : "—";
-    return `
-      <div class="item-card">
-        <div class="item-card-head">
-          <span class="item-card-name">${escapeHtml(item.clientName)}</span>
-          <span class="item-card-badge ${badgeClass}">${badgeText}</span>
-        </div>
-        <div class="item-card-body">
-          <div class="row"><span class="lbl">Количество</span><span class="val">${item.quantity} ${item.unit}</span></div>
-          <div class="row"><span class="lbl">Цена</span><span class="val">${priceHtml}</span></div>
-          <div class="row"><span class="lbl">Сумма</span><span class="val">${sumHtml}</span></div>
-          ${supplierHtml}
-          <div class="row"><span class="lbl">Срок отгрузки</span><span class="val">${etaHtml}</span></div>
-        </div>
-        <div class="item-card-eta">${matched ? "Отгрузка: " + escapeHtml(item.shippingEta) : "Ожидайте предложения поставщика."}</div>
-      </div>
     `;
   }).join("");
 }
