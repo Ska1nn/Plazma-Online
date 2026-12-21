@@ -59,8 +59,8 @@ body {
 .status-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
 /* Badges */
 .badge { display: inline-flex; align-items: center; font-size: 13px; font-weight: 700; padding: 8px 18px; border-radius: 12px; border: 1px solid; letter-spacing: 0.2px; }
-.badge--payment { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber); box-shadow: 0 1px 2px rgba(180,83,9,0.12); }
-.badge--status { background: var(--green-bg); color: var(--green-text); border-color: var(--green); box-shadow: 0 1px 2px rgba(22,163,74,0.12); }
+.badge--payment { background: #f59e0b; color: #ffffff; border-color: #d97706; box-shadow: 0 1px 2px rgba(180,83,9,0.12); }
+.badge--status { background: #16a34a; color: #ffffff; border-color: #15803d; box-shadow: 0 1px 2px rgba(22,163,74,0.12); }
 .order-meta { font-size: 16px; color: var(--muted); }
 
 /* Progress steps */
@@ -84,21 +84,22 @@ body {
 .section:last-child { border-bottom: none; }
 
 /* Payer */
-.payer-list { display: grid; grid-template-columns: 1fr 2fr; gap: 20px 32px; font-size: 15px; padding: 32px 0 24px; }
-.payer-list dt { color: var(--muted); font-weight: 700; font-size: 14px; }
+.payer-list { display: grid; grid-template-columns: 1fr 2fr; gap: 20px 32px; font-size: 15px; padding: 32px 0 24px; margin-bottom: 32px; }
+.payer-list dt { color: var(--ink); font-weight: 700; font-size: 14px; }
 .payer-list dd { color: var(--ink); font-size: 15px; }
 .payer-list dd a { color: var(--brand); text-decoration: none; border-bottom: 1px solid transparent; transition: all var(--transition); }
 .payer-list dd a:hover { color: var(--brand-hover); border-bottom-color: var(--brand); }
 .note { font-size: 14px; color: var(--muted); margin-top: 12px; }
 
 /* Items summary */
-.items-summary { display: flex; gap: 32px; padding: 28px 0; background: #fafafa; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+.items-summary { display: flex; gap: 32px; padding: 28px 0; background: #fafafa; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--muted); margin-bottom: 20px; }
 .items-summary strong { color: var(--ink); }
 
 /* Items table */
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .items-table { width: 100%; border-collapse: collapse; font-size: 15px; table-layout: auto; }
 .items-table th { text-align: left; padding: 12px 18px; background: #fafafa; color: var(--muted); font-weight: 700; border-bottom: 1px solid var(--line); white-space: normal; word-break: break-word; font-size: 12px; text-transform: uppercase; letter-spacing: 0.3px; }
+.items-table th.th-qty, .items-table th.th-unit, .items-table th.th-price, .items-table th.th-sum, .items-table th.th-status { white-space: nowrap; }
 .items-table td { padding: 12px 18px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink); word-break: break-word; }
 .items-table tr:last-child td { border-bottom: none; }
 .items-table tr:hover td { background: var(--brand-light); }
@@ -112,7 +113,7 @@ body {
 .col-sum { color: var(--ink); }
 .col-eta { width: 16%; white-space: normal; word-break: break-word; font-size: 13px; color: var(--muted); }
 .col-status { width: 12%; white-space: nowrap; text-align: center; }
-.item-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 10px; border: 1px solid; text-transform: uppercase; letter-spacing: 0.3px; cursor: default; }
+.item-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 10px; border: 1px solid; text-transform: uppercase; letter-spacing: 0.3px; cursor: default; white-space: nowrap; }
 .item-badge.matched { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); box-shadow: 0 1px 2px rgba(22,163,74,0.1); }
 .item-badge.pending { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); box-shadow: 0 1px 2px rgba(180,83,9,0.1); }
 .item-badge.dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
