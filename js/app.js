@@ -52,9 +52,9 @@ function renderItems() {
     return `
       <tr>
         <td class="col-name">${escapeHtml(item.clientName)}</td>
-        <td>${supplierHtml}</td>
-        <td>${item.quantity}</td>
-        <td>${item.unit}</td>
+        <td class="col-supplier">${supplierHtml}</td>
+        <td class="col-qty">${item.quantity}</td>
+        <td class="col-unit">${item.unit}</td>
         <td class="col-price">${priceHtml}</td>
         <td class="col-sum">${sumHtml}</td>
         <td class="col-eta">${etaHtml}</td>
